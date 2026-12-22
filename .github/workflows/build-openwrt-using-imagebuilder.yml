@@ -15,9 +15,10 @@ on:
       releases_branch:
         description: "Select the releases branch"
         required: false
-        default: "openwrt:25.12.6"
+        default: "openwrt:25.12.7"
         type: choice
         options:
+          - openwrt:25.12.7
           - openwrt:25.12.6
           - openwrt:24.10.8
           - immortalwrt:25.12.2
@@ -25,9 +26,10 @@ on:
       openwrt_board:
         description: "Select device board"
         required: false
-        default: "all"
+        default: "s905d_panther-x2"
         type: choice
         options:
+          - s905d_panther-x2
           - all
           - allwinner
           - amlogic
