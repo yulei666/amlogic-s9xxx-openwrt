@@ -222,6 +222,11 @@ rebuild_firmware() {
         ${config_list} \
         "
 
+    # OpenWrt 25.12+ (APK) no longer ships perlbase-unicode; use perlbase-unicore instead
+    if grep -q "CONFIG_USE_APK=y" .config; then
+        my_packages="${my_packages//perlbase-unicode/perlbase-unicore}"
+    fi
+
     # Rebuild firmware
     make image PROFILE="" PACKAGES="${my_packages}" FILES="files"
 
